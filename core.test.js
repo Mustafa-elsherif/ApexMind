@@ -40,3 +40,15 @@ test('reproduce all 90 paired evaluations',()=>{
 import {stress} from './dist/benchmark.js'
 import sweep from './stress.json' with {type:'json'}
 test('reproduce low-grip failures',()=>assert.deepEqual(stress(model.weights),sweep))
+import fs from 'node:fs'
+test('selected generation has highest validation fitness',()=>{
+ const rows=fs.readFileSync('data/training.csv','utf8').trim().split('\n').slice(1).map(r=>r.split(',').map(Number))
+ assert.equal(rows.length,360)
+ const best=rows.reduce((a,b)=>a[3]>b[3]?a:b)
+ assert.equal(best[0],model.gen)
+ assert.equal(best[5],1)
+})
+test('CSV export matches benchmark results',()=>{
+ const csv=fs.readFileSync('data/laps.csv','utf8').trim().split('\n').slice(1)
+ assert.deepEqual(csv,results.rows.map(r=>r.join(',')))
+})

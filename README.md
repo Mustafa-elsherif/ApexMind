@@ -6,6 +6,20 @@
 
 ApexMind is a browser racing lab by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). A 158-parameter network competes against Pure Pursuit. Watch the policy steer, evolve a new driver in a Web Worker, then compare lap times and failure rates on held-out circuits.
 
+![Simulated trajectories and speeds on dry circuit 201](docs/lap.svg)
+
+**14.5% lower mean lap time** across 90 paired simulations. The 95% cluster bootstrap interval is 13.90–15.07%. At grip 0.32 the network finishes only 10/50 laps. Explore the trade-off in [Benchmarks](https://mustafa-elsherif.github.io/ApexMind/).
+
+## Engineering and evidence
+
+| Component | Implementation | Inspect |
+| --- | --- | --- |
+| Machine learning | Dense tanh policy, seeded neuroevolution, elitism and sparse mutation | [Training loop](train.js) · [Weights](dist/model.json) |
+| Data pipeline | Procedural circuit generator, separate seed ranges and per-generation logging | [360 generations](data/training.csv) · [90 paired laps](data/laps.csv) |
+| Evaluation | Pure Pursuit baseline, stress tests and 10,000 cluster resamples | [Analysis](analysis.js) · [Model and data card](docs/MODEL.md) |
+| Inference | JavaScript typed arrays, Web Workers, Canvas and browser-local JSON import | [Runtime](dist/core.js) · [Worker](dist/worker.js) |
+| Delivery | Node.js 24, deterministic tests and GitHub Pages | [CI](.github/workflows/checks.yml) · [Releases](https://github.com/Mustafa-elsherif/ApexMind/releases) |
+
 ## Run it
 
 Serve the contents of `dist/` with a static HTTP server. With Python 3 installed, run `python -m http.server 8080 --directory dist` and visit http://localhost:8080. Keep the files together so module imports, the worker and the model resolve. Deploy the same directory to static hosting. No build step, API key or external runtime service is required.
@@ -56,3 +70,7 @@ The 14.5% reduction applies to this simulator and baseline configuration. The ba
 ## Code map
 
 The simulator and policy live in [core.js](dist/core.js). [evolve.js](dist/evolve.js) implements selection and mutation for both training paths. [benchmark.js](dist/benchmark.js) runs the same evaluation in Node and the browser. [render.js](dist/render.js) draws the circuit, gauges and activations.
+
+## License and reporting
+
+[MIT](LICENSE) · [Security policy](SECURITY.md) · [Mustafa ElSherif](https://github.com/Mustafa-elsherif)

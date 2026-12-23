@@ -1,0 +1,8 @@
+{
+  "metric": "lap time reduction (%)",
+  "circuits": 30,
+  "resamples": 10000,
+  "seed": 134,
+  "lower": 13.899753388938596,
+  "upper": 15.069382841211521
+}

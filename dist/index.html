@@ -46,7 +46,7 @@
 <button class="primary" id="start">Start training</button><button disabled id="use">Race best driver</button><button disabled id="save">Download weights</button><button id="import">Load weights</button><input hidden type="file" accept=".json" id="file"><p role="alert" id="error"></p><button id="restore">Restore original driver</button></div></div></section>
 <section hidden id="bench"><div class="heading"><h1>Benchmarks</h1><button id="report">Export results ↓</button></div>
 <div class="panel block"><h2 id="benchTitle">Held-out evaluation</h2><p>30 unseen circuits × 3 grip levels. Both drivers start at 12 m/s. Times compare runs where both drivers finish. Lower is faster.</p><div id="stats"></div><details><summary>Low-grip stress test</summary><p>Completed laps on 50 additional circuits per surface (seeds 301–350). Grip below 0.72 is outside training.</p><div id="stress"></div></details><div class="scroll"><table><thead><tr><th>Circuit seed</th><th>Surface</th><th>Neural net</th><th>Pure Pursuit</th><th>Winner</th></tr></thead><tbody></tbody></table></div></div></section>
-<footer>Built by Mustafa ElSherif <span>ApexMind &nbsp; / &nbsp; v1.0</span></footer>
+<footer>Built by Mustafa ElSherif <span>ApexMind &nbsp; / &nbsp; v1.1</span></footer>
 </main>
 <dialog><button id="close" aria-label="Close">×</button><h2>Lab guide</h2>
 <p>The orange car uses a neural policy. The cyan car uses Pure Pursuit, a geometric steering controller with curvature-based speed planning. Cars can overlap without colliding.</p>
