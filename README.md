@@ -40,6 +40,8 @@ Each row compares the same 30 test tracks (seeds 201–230). Both policies finis
 
 The 14.5% reduction applies to this simulator and baseline configuration. The baseline uses a conservative curvature-based speed planner. These results combine steering and speed control. Repeated surfaces on the same track are correlated.
 
+![The neural policy finishes 10 of 50 laps at grip 0.32 and all 50 at 0.72 or above. Pure Pursuit completes all laps.](docs/grip.svg)
+
 **Failure case.** On 50 separate tracks (301–350), the neural policy completed 43 laps at grip 0.52 and only 10 at 0.32. Pure Pursuit finished all 50 at both levels. See [stress.json](stress.json) for the full sweep.
 
 ## How it works
