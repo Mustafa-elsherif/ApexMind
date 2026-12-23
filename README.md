@@ -1,5 +1,7 @@
 # ApexMind
 
+[Race the trained driver](https://mustafa-elsherif.github.io/ApexMind/) · [Inspect all lap times](results.json) · [Review stress tests](stress.json)
+
 **Can a learned driver beat a geometric controller, and where does it fail?**
 
 ApexMind is a browser racing lab by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). A 158-parameter network competes against Pure Pursuit. Watch the policy steer, evolve a new driver in a Web Worker, then compare lap times and failure rates on held-out circuits.
