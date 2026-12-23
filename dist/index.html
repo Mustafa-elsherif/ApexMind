@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexMind · Autonomous Racing Lab</title>
+<meta name="description" content="Race a neural driver against a geometric controller, train a policy and compare lap times. A browser-based lab by Mustafa ElSherif.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg"></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><img src="logo.svg" width="39" alt="">ApexMind</div>
+<nav><button class="active" data-tab="race">Simulator</button><button data-tab="train">Training</button><button data-tab="bench">Benchmarks</button></nav>
+<button id="help"><span>?</span> Lab guide</button></div></header>
+<main class="wrap">
+<section id="race">
+<div class="heading"><h1>Race simulator</h1><div class="buttons">
+<button id="reset" aria-label="Restart lap" title="Restart lap"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="pause" class="primary">Ⅱ &nbsp; Pause</button></div></div>
+<div class="layout">
+<div class="panel track">
+<div class="controls">
+<label><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15-1v11c-6 5-10-4-15 1"/></svg><select id="circuit" aria-label="Circuit"><option value="101">Kairo Circuit</option><option value="102">Delta Run</option><option value="108">Sinai Loop</option><option value="111">Red Coast</option></select></label>
+<label><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3"/></svg><select id="grip" aria-label="Road grip"><option value="1">Dry</option><option value=".85">Damp</option><option value=".72">Wet</option><option value=".52">Ice</option></select></label>
+<label class="last"><select id="pace" aria-label="Playback speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+</div>
+<div class="world"><canvas id="map" width="1720" height="1040" aria-label="Top down live racing circuit"></canvas>
+<div class="live" id="live">LIVE</div><span id="length"></span></div>
+<div class="standings">
+<div class="row muted"><span>DRIVER</span><span>PROGRESS</span><span>LAP TIME</span></div>
+<div class="row"><strong id="name">Neural net</strong><div class="progress"><i id="p0"></i></div><b id="time0"></b></div>
+<div class="row blue"><strong>Pure Pursuit</strong><div class="progress"><i id="p1"></i></div><b id="time1"></b></div>
+</div>
+</div>
+<aside>
+<div class="panel data"><h2>Telemetry <small>NEURAL NET</small></h2>
+<div class="dial"><canvas id="meter" width="620" height="312"></canvas><div><b id="speed"></b><span>km/h</span></div></div>
+<div id="meters"></div></div>
+<div class="panel network"><h2>Neural activity <small>10 • 12 • 2</small></h2>
+<canvas id="net" width="680" height="265" aria-label="Input, hidden and output activations"></canvas>
+<div class="captions"><span>Inputs</span><span>Hidden</span><span>Outputs</span></div></div>
+</aside></div>
+<div class="bottom"><span id="outcome" role="status"></span><button id="csv">Export telemetry ↓</button></div>
+</section>
+<section hidden id="train"><div class="heading"><h1>Training lab</h1></div>
+<div class="layout"><div class="panel block"><h2>Evolution history <small id="gen">0 / 40</small></h2><p id="status">Start a run to plot the best fitness in each generation.</p><canvas id="history" width="1200" height="510"></canvas><p>Higher fitness rewards progress and completed laps. Time, steering effort and distance from the centerline reduce the score.</p></div>
+<div class="panel block"><h2>Experiment</h2><p>Each generation evaluates 32 drivers on four fixed training circuits. The top four pass their weights to the next generation.</p>
+<label>Starting point<select id="base"><option value="random">Random weights</option><option value="trained">Trained policy</option></select></label>
+<label>Random seed<input id="seed" type="number" min="0" max="999999" value="42"></label>
+<button class="primary" id="start">Start training</button><button disabled id="use">Race best driver</button><button disabled id="save">Download weights</button><button id="import">Load weights</button><input hidden type="file" accept=".json" id="file"><p role="alert" id="error"></p><button id="restore">Restore original driver</button></div></div></section>
+<section hidden id="bench"><div class="heading"><h1>Benchmarks</h1><button id="report">Export results ↓</button></div>
+<div class="panel block"><h2 id="benchTitle">Held-out evaluation</h2><p>30 unseen circuits × 3 grip levels. Both drivers start at 12 m/s. Times compare runs where both drivers finish. Lower is faster.</p><div id="stats"></div><details><summary>Low-grip stress test</summary><p>Completed laps on 50 additional circuits per surface (seeds 301–350). Grip below 0.72 is outside training.</p><div id="stress"></div></details><div class="scroll"><table><thead><tr><th>Circuit seed</th><th>Surface</th><th>Neural net</th><th>Pure Pursuit</th><th>Winner</th></tr></thead><tbody></tbody></table></div></div></section>
+<footer>Built by Mustafa ElSherif <span>ApexMind &nbsp; / &nbsp; v1.0</span></footer>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><h2>Lab guide</h2>
+<p>The orange car uses a neural policy. The cyan car uses Pure Pursuit, a geometric steering controller with curvature-based speed planning. Cars can overlap without colliding.</p>
+<h3>Read the race</h3><p>Choose a circuit and surface to restart. Ice tests grip outside the training range. Leaving the track or reaching 145 simulated seconds ends a run. Playback speed only changes the clock.</p>
+<h3>Inside the network</h3><p>Seven lookahead points, speed, centerline offset and grip feed 12 hidden units. The two outputs control steering and acceleration. Orange shows positive activations and cyan shows negative ones.</p>
+<h3>Run an experiment</h3><p>Train locally, race the best driver and open Benchmarks to evaluate it. A new run can perform worse. Reloading restores the original model. Export results before leaving.</p><p id="modelInfo"></p><p>This is a simplified simulation with known track geometry. It is designed for experiments only.</p></dialog>
+<script type="module" src="app.js"></script></body></html>

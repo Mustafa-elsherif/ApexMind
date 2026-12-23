@@ -1,0 +1,14 @@
+name: Verify simulation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: for f in dist/*.js; do node --check "$f"; done
+      - run: node --test
